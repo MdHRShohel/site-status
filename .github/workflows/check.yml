@@ -1,0 +1,25 @@
+name: check
+
+# Every 10 minutes: does each address resolve and answer 200?
+# If one fails, open an issue (GitHub emails the owner). When it recovers, close the issue.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency: check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash check.sh

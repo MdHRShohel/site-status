@@ -1,0 +1,4 @@
+# url                                   alert
+https://shohel.bro.bd/                  yes
+https://mdhrshohel.vercel.app/          yes
+https://shohel.is-a.dev/                no
